@@ -55,7 +55,7 @@ Assets/
 
 ## 👨‍💻 Developer
 
-Created by [Your Name]
+Created by Harsh Kumar Gupta
 
 ---
 
