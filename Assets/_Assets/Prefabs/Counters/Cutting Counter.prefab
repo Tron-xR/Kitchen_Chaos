@@ -117,7 +117,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7bfe16aeed32154793d1428e3d7cfc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cuttingCounter: {fileID: 3748379873150401311}
+  hasProgressGameObject: {fileID: 65931694325241497}
   barImage: {fileID: 2093765875997590524}
 --- !u!114 &8597372899885098393
 MonoBehaviour:

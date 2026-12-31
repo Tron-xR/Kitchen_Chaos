@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2707012955349046172, guid: 7090d69923194184793c52e10c4e6c16, type: 3}
+      propertyPath: kitchenObjectSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 1519444e90d39ef4bbbf400ebc65a8fd, type: 2}
     - target: {fileID: 5665285026845259257, guid: 7090d69923194184793c52e10c4e6c16, type: 3}
       propertyPath: m_Sprite
       value: 
