@@ -38,6 +38,12 @@ public class KitchenObjects : MonoBehaviour
     }
 
 
+    public bool TryGetPlate(out PlateKitchenObject plateKitchenObject)
+    {
+        plateKitchenObject = this as PlateKitchenObject;
+        return plateKitchenObject != null;
+    }
+
     public static KitchenObjects SpawnKitchenObject(KitchenObjectSO kitchenObjectSO,IKitchenObjectParent kitchenObjectParent)
     {
         Transform kitchenObjectTransform = Instantiate(kitchenObjectSO.prefab);

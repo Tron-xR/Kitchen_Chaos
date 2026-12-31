@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ClearCounter : BaseCounter
@@ -25,15 +24,16 @@ public class ClearCounter : BaseCounter
             //counter has a kitchen object
             if (player.HasKitchenObject())
             {
-                //KitchenObjects playerKitchenObject = player.GetKitchenObjects();
-                //KitchenObjects counterKitchenObject= GetKitchenObjects();
-                //player has a kitchen object
-                //player.ClearKitchenObjects();
-                //ClearKitchenObjects();
-
-                //// Swap parents
-                //playerKitchenObject.SetKitchenObjectParent(this);
-                //counterKitchenObject.SetKitchenObjectParent(player);
+                //player is carrying a plate: add the counter's object to it
+                if (!TryAddToPlate(player))
+                {
+                    //or the counter has a plate: add the player's object to it
+                    if (GetKitchenObject().TryGetPlate(out PlateKitchenObject plateKitchenObject) &&
+                        plateKitchenObject.TryAddIngredient(player.GetKitchenObject().GetKitchenObjectSO()))
+                    {
+                        player.GetKitchenObject().DestroySelf();
+                    }
+                }
             }
             else
             {

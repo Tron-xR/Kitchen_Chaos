@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd577c5e97f8f63418d767b8329e1a95, type: 3}
+  m_Name: _RecipeList
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeListSO
+  recipeSOList:
+  - {fileID: 11400000, guid: 710e03fb76c5af947aae573b74585aa9, type: 2}
+  - {fileID: 11400000, guid: caa5e53eb7c463845be5478c02da2190, type: 2}
+  - {fileID: 11400000, guid: 573db378a3f60fb4bb57502efacb33ee, type: 2}
+  - {fileID: 11400000, guid: e2e998baa208a534d8bb3f02ee1b5920, type: 2}

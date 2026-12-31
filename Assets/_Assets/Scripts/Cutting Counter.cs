@@ -1,13 +1,16 @@
 using System;
 using UnityEngine;
 
-public class CuttingCounter : BaseCounter
+public class CuttingCounter : BaseCounter, IHasProgress
 {
-    public event EventHandler<OnProgressChangedEventArgs> OnProgressChanged;
-    public class OnProgressChangedEventArgs : EventArgs
+    public static event EventHandler OnAnyCut;
+
+    new public static void ResetStaticData()
     {
-        public float progressNormalized;
+        OnAnyCut = null;
     }
+
+    public event EventHandler<IHasProgress.OnProgressChangedEventArgs> OnProgressChanged;
 
     public event EventHandler OnCut;
 
@@ -27,7 +30,7 @@ public class CuttingCounter : BaseCounter
 
                     cuttingProgress = 0;
 
-                    OnProgressChanged?.Invoke(this, new OnProgressChangedEventArgs
+                    OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
                     {
                         progressNormalized = (float)cuttingProgress / cuttingRecipeSO.cuttingProgressMax
                     }); 
@@ -43,11 +46,15 @@ public class CuttingCounter : BaseCounter
         {
             if (player.HasKitchenObject())
             {
-
+                if (TryAddToPlate(player))
+                {
+                    HideProgress();
+                }
             }
             else
             {
                 GetKitchenObject().SetKitchenObjectParent(player);
+                HideProgress();
             }
 
         }
@@ -60,9 +67,10 @@ public class CuttingCounter : BaseCounter
         {
             cuttingProgress++;
             OnCut?.Invoke(this, EventArgs.Empty);
+            OnAnyCut?.Invoke(this, EventArgs.Empty);
 
             CuttingRecipeSO cuttingRecipeSO = GetCuttingRecipeSOWithInput(GetKitchenObject().GetKitchenObjectSO());
-            OnProgressChanged?.Invoke(this, new OnProgressChangedEventArgs
+            OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs
             {
                 progressNormalized = (float)cuttingProgress / cuttingRecipeSO.cuttingProgressMax
             });
@@ -76,6 +84,11 @@ public class CuttingCounter : BaseCounter
             }
             
         }
+    }
+
+    private void HideProgress()
+    {
+        OnProgressChanged?.Invoke(this, new IHasProgress.OnProgressChangedEventArgs { progressNormalized = 0f });
     }
 
     private bool HasRecipeWithInput(KitchenObjectSO inputKitchenObjectSO)
